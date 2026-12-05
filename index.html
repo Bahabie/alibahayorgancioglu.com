@@ -4,16 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ali Baha Yorgancıoğlu | Software Developer</title>
-    <meta name="description" content="Personal portfolio of Ali Baha Yorgancıoğlu, Software Developer specializing in Next.js, Python FastAPI, Supabase, and PostgreSQL.">
+    <meta name="description" content="Personal portfolio of Ali Baha Yorgancıoğlu — Software Developer engineering scalable Web &amp; SaaS platforms, Embedded C11/STM32 firmware, and Zero-GC Unity 6 UI architectures.">
+    <meta name="author" content="Ali Baha Yorgancıoğlu">
+    <meta name="theme-color" content="#080808">
+    <link rel="canonical" href="https://alibahayorgancioglu.com/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23f5f5f5' stroke-opacity='0.2' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f5f5f5' font-family='system-ui,-apple-system,sans-serif' font-size='21' font-weight='700' letter-spacing='1.5'%3EABY%3C/text%3E%3C/svg%3E">
+    <meta property="og:title" content="Ali Baha Yorgancıoğlu | Software Developer">
+    <meta property="og:description" content="Software Developer engineering scalable Web &amp; SaaS platforms, Embedded C11/STM32 systems, and high-performance Unity 6 UI architectures.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alibahayorgancioglu.com/">
+    <meta property="og:site_name" content="Ali Baha Yorgancıoğlu">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ali Baha Yorgancıoğlu | Software Developer">
+    <meta name="twitter:description" content="Software Developer engineering scalable Web &amp; SaaS platforms, Embedded C11/STM32 systems, and high-performance Unity 6 UI architectures.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('aby-theme');
+                if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+                    document.body.classList.add('light-mode');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <div class="noise"></div>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
 
-    <nav>
+    <nav aria-label="Primary navigation">
         <a href="#" class="logo">ALİ BAHA YORGANCIOĞLU</a>  
         <div class="nav-right">
             <div class="links">
@@ -25,11 +52,38 @@
                 <a href="#contact" data-lang="nav-contact">Contact</a>
             </div>
             <div class="controls">
-                <button id="theme-switch" class="control-btn" aria-label="Toggle theme">☀</button>
-                <button id="lang-switch" class="control-btn" aria-label="Switch language">TR</button>
+                <button type="button" id="cmdk-trigger" class="control-btn cmdk-trigger" aria-label="Search (⌘K)" data-lang-aria="cmdk-open-aria" title="Search (⌘K)" data-tooltip="Search (⌘K)" aria-haspopup="dialog" aria-controls="command-palette">
+                    <svg class="cmdk-trigger-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7.5"></circle>
+                        <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                    </svg>
+                </button>
+                <button type="button" id="theme-switch" class="control-btn" aria-label="Toggle theme" data-lang-aria="theme-toggle-aria">☀</button>
+                <button type="button" id="lang-switch" class="control-btn" aria-label="Switch language" data-lang-aria="lang-switch-aria">TR</button>
+                <button type="button" id="mobile-menu-toggle" class="control-btn mobile-menu-btn" aria-label="Open navigation menu" data-lang-aria="nav-menu-open" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                    <span class="menu-icon" aria-hidden="true">
+                        <span class="menu-line menu-line--top"></span>
+                        <span class="menu-line menu-line--bottom"></span>
+                    </span>
+                </button>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Navigation menu" data-lang-aria="mobile-nav-aria" data-lenis-prevent>
+        <div class="mobile-nav-backdrop"></div>
+        <div class="mobile-nav-panel" data-lenis-prevent>
+            <div class="mobile-nav-links">
+                <a href="#about" class="mobile-nav-link" data-section="about"><span class="mobile-nav-index" aria-hidden="true">01</span><span data-lang="nav-about">About</span></a>
+                <a href="#skills" class="mobile-nav-link" data-section="skills"><span class="mobile-nav-index" aria-hidden="true">02</span><span data-lang="nav-skills">Skills</span></a>
+                <a href="#work" class="mobile-nav-link" data-section="work"><span class="mobile-nav-index" aria-hidden="true">03</span><span data-lang="nav-work">Work</span></a>
+                <a href="#experience" class="mobile-nav-link" data-section="experience"><span class="mobile-nav-index" aria-hidden="true">04</span><span data-lang="nav-experience">Experience</span></a>
+                <a href="#education" class="mobile-nav-link" data-section="education"><span class="mobile-nav-index" aria-hidden="true">05</span><span data-lang="nav-education">Education</span></a>
+                <a href="#contact" class="mobile-nav-link" data-section="contact"><span class="mobile-nav-index" aria-hidden="true">06</span><span data-lang="nav-contact">Contact</span></a>
+            </div>
+        </div>
+    </div>
 
     <!-- Hero -->
     <header class="hero">
@@ -37,16 +91,26 @@
             <span data-lang="hero-line1">Software</span>
             <span data-lang="hero-line2">Developer</span>
         </h1>
-        <p class="subtitle" data-lang="hero-sub">Software Developer architecting scalable web applications and SaaS platforms with Next.js, Python FastAPI, and PostgreSQL.</p>
-        <p class="hero-meta" data-lang="hero-meta">BASED IN TURKEY · OPEN TO OPPORTUNITIES</p>
+        <p class="subtitle" data-lang="hero-sub">Designing and building dependable software systems rooted in sound architecture, careful engineering, and clear interfaces made for real world use.</p>
+        <p class="hero-meta">
+            <span data-lang="hero-meta">BASED IN TURKEY · OPEN TO OPPORTUNITIES</span>
+        </p>
+        <div class="hero-actions">
+            <a href="#work" class="btn-primary hero-action-link">
+                <span data-lang="hero-cta-primary">Explore Projects ↓</span>
+            </a>
+            <a href="#contact" class="btn-secondary hero-action-link">
+                <span data-lang="hero-cta-secondary">Get in Touch</span>
+            </a>
+        </div>
     </header>
 
     <!-- About -->
     <section id="about" class="projects-section">
         <div class="about-inner">
             <h2 class="section-title reveal" data-lang="about-title">About</h2>
-            <p class="about-lead reveal" data-lang="about-lead">Software Developer focused on building scalable web applications and SaaS platforms. Highly proficient in modern ecosystems including Next.js, Python FastAPI, and PostgreSQL.</p>
-            <p class="about-body reveal" data-lang="about-body">Adept at integrating advanced AI tooling into development pipelines to accelerate code generation and optimize architecture. Strong advocate for modern UI and UX principles, consistently bridging the gap between robust backend performance and seamless, aesthetically driven user experiences.</p>
+            <p class="about-lead reveal" data-lang="about-lead">Software Developer building across scalable Web &amp; SaaS platforms, deterministic embedded firmware, and high-performance system UI architectures.</p>
+            <p class="about-body reveal" data-lang="about-body">Proficient in modern full-stack ecosystems including Next.js, Python FastAPI, and PostgreSQL, alongside hardware-independent Embedded C11 on STM32F4 and Zero-GC Unity 6 UI Toolkit systems. Adept at integrating AI-assisted workflows and modern UI/UX principles to pair disciplined system architecture with refined, responsive user experiences.</p>
         </div>
     </section>
 
@@ -87,6 +151,20 @@
                 </div>
             </div>
 
+            <!-- Embedded, Systems & Game UI -->
+            <div class="skills-category skills-category--wide">
+                <h3 class="skills-cat-title" data-lang="skills-cat-embedded">Embedded, Systems &amp; Game UI</h3>
+                <div class="skills-pills">
+                    <span data-lang="skill-c11">C11 (Embedded C)</span>
+                    <span>STM32F4 HAL</span>
+                    <span data-lang="skill-fsm">Finite State Machines (FSM)</span>
+                    <span data-lang="skill-ci">Unit Testing &amp; CI</span>
+                    <span>Unity 6 UI Toolkit (URP)</span>
+                    <span>Passive View MVP</span>
+                    <span>Zero-GC C#</span>
+                </div>
+            </div>
+
             <!-- Cloud, DevOps & Tools -->
             <div class="skills-category">
                 <h3 class="skills-cat-title" data-lang="skills-cat-cloud">Cloud, DevOps & Tools</h3>
@@ -117,11 +195,18 @@
     <!-- Featured Work -->
     <section id="work" class="projects-section">
         <h2 class="section-title reveal" data-lang="section-work">Featured Work</h2>
-        <p class="section-intro reveal" data-lang="section-intro">Production ready software and SaaS platforms engineered with modern web architecture.</p>
+        <p class="section-intro reveal" data-lang="section-intro">Production-focused software across Web &amp; SaaS platforms, embedded C11 firmware, and diegetic Unity UI systems.</p>
+
+        <div class="projects-filter reveal" role="group" aria-label="Filter projects by category" data-lang-aria="filter-aria">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-lang="filter-all">All</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-lang="filter-web">Web &amp; SaaS</button>
+            <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false" data-lang="filter-embedded">Embedded</button>
+            <button type="button" class="filter-btn" data-filter="unity" aria-pressed="false" data-lang="filter-unity">Unity &amp; UI</button>
+        </div>
 
         <div class="projects-grid">
             <!-- Project 1: Spot2TubeSync -->
-            <button class="project-card reveal" data-project-id="spot2tube" style="--delay: 0">
+            <button type="button" class="project-card reveal" data-project-id="spot2tube" data-category="web" style="--delay: 0">
                 <div class="project-card-content">
                     <div class="card-meta-top">
                         <span class="project-card-year">2026</span>
@@ -136,8 +221,40 @@
                 </div>
             </button>
 
-            <!-- Project 2: alibahayorgancioglu.com -->
-            <button class="project-card reveal" data-project-id="portfolio" style="--delay: 1">
+            <!-- Project 2: ironos-unity-ui-toolkit -->
+            <button type="button" class="project-card reveal" data-project-id="ironos-unity-ui-toolkit" data-category="unity" style="--delay: 1">
+                <div class="project-card-content">
+                    <div class="card-meta-top">
+                        <span class="project-card-year">2026</span>
+                        <span class="project-card-badge" data-lang="proj-ironos-badge">Game / UI Systems</span>
+                    </div>
+                    <h3 class="project-card-title">ironos-unity-ui-toolkit</h3>
+                    <p class="project-card-desc" data-lang="proj-ironos-desc">Diegetic in-game desktop OS showcase engineered with Unity 6 UI Toolkit (URP), Passive View MVP architecture, and Zero-GC runtime formatters.</p>
+                    <div class="card-footer">
+                        <span class="project-card-tags">Unity 6 · UI Toolkit · C# · MVP</span>
+                        <span class="project-card-link"><span data-lang="view-project">View project details →</span></span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Project 3: stm32-fire-alarm-system -->
+            <button type="button" class="project-card reveal" data-project-id="stm32-fire-alarm-system" data-category="embedded" style="--delay: 2">
+                <div class="project-card-content">
+                    <div class="card-meta-top">
+                        <span class="project-card-year">2026</span>
+                        <span class="project-card-badge" data-lang="proj-stm32-badge">Embedded Systems</span>
+                    </div>
+                    <h3 class="project-card-title">stm32-fire-alarm-system</h3>
+                    <p class="project-card-desc" data-lang="proj-stm32-desc">Hardware-independent C11 fire detection Finite State Machine and STM32F4 HAL firmware with host simulator, unit tests, and CI pipeline.</p>
+                    <div class="card-footer">
+                        <span class="project-card-tags">C11 · STM32F4 HAL · FSM · CI</span>
+                        <span class="project-card-link"><span data-lang="view-project">View project details →</span></span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Project 4: alibahayorgancioglu.com -->
+            <button type="button" class="project-card reveal" data-project-id="portfolio" data-category="web" style="--delay: 3">
                 <div class="project-card-content">
                     <div class="card-meta-top">
                         <span class="project-card-year">2026</span>
@@ -191,7 +308,7 @@
     <!-- Education -->
     <section id="education" class="projects-section">
         <h2 class="section-title reveal" data-lang="edu-title">Education</h2>
-        <p class="section-intro reveal" data-lang="edu-intro">Academic foundations in software engineering and artificial intelligence.</p>
+        <p class="section-intro reveal" data-lang="edu-intro">Academic and technical foundations in software engineering, web coding, and artificial intelligence.</p>
 
         <div class="education-grid">
             <!-- Anadolu University -->
@@ -209,6 +326,14 @@
                 <h4 class="education-degree" data-lang="edu-ataturk-degree">Associate Degree in Web Design and Coding</h4>
                 <p class="education-desc" data-lang="edu-ataturk-desc">Curriculum covering full stack web architectures, UI and UX principles, modern JavaScript, database management, and responsive frontend systems.</p>
             </div>
+
+            <!-- Küçükyalı Vocational and Technical Anatolian High School -->
+            <div class="education-card reveal">
+                <span class="education-period" data-lang="edu-kucukyali-period">2018 – 2022</span>
+                <h3 class="education-school" data-lang="edu-kucukyali-school">Küçükyalı Vocational &amp; Technical High School</h3>
+                <h4 class="education-degree" data-lang="edu-kucukyali-degree">Web Design and Coding</h4>
+                <p class="education-desc" data-lang="edu-kucukyali-desc">Hands-on technical training in HTML5, CSS3, JavaScript fundamentals, algorithms, and foundational web development.</p>
+            </div>
         </div>
     </section>
 
@@ -217,7 +342,19 @@
         <div class="contact-inner">
             <p class="contact-label reveal" data-lang="contact-label">Get in touch</p>
             <p class="contact-sub reveal" data-lang="contact-sub">Open to full time engineering roles and high impact software collaborations.</p>
-            <a href="mailto:alibahabys@gmail.com" class="contact-email reveal">alibahabys@gmail.com</a>
+            <div class="contact-email-row reveal">
+                <a href="mailto:alibahabys@gmail.com" class="contact-email">alibahabys@gmail.com</a>
+                <button type="button" id="copy-email-btn" class="copy-email-btn" aria-label="Copy email address" data-lang-aria="copy-email-aria">
+                    <svg class="copy-icon copy-icon--copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="copy-icon copy-icon--check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="copy-email-label" data-lang="copy-email-btn">Copy</span>
+                </button>
+            </div>
             <div class="contact-divider reveal"></div>
             <nav class="contact-links">
                 <a href="https://www.linkedin.com/in/ali-baha-yorgancioglu/" target="_blank" rel="noopener" class="reveal">LinkedIn</a>
@@ -235,7 +372,8 @@
             <div class="modal-inner">
                 <div class="modal-images">
                     <div class="image-gallery">
-                        <img id="modal-featured-image" src="" alt="Spot2TubeSync Production Dashboard and Transfer Flow" class="featured-image">
+                        <img id="modal-featured-image" src="" alt="" class="featured-image">
+                        <div id="modal-preview-fallback" class="modal-preview-fallback" hidden></div>
                     </div>
                 </div>
                 <div class="modal-info">
@@ -255,6 +393,48 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- Command Palette -->
+    <div id="command-palette" class="cmdk-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Command palette" data-lang-aria="cmdk-dialog-aria" data-lenis-prevent>
+        <div class="cmdk-overlay"></div>
+        <div class="cmdk-dialog" data-lenis-prevent>
+            <div class="cmdk-header">
+                <svg class="cmdk-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    type="text"
+                    id="cmdk-input"
+                    class="cmdk-input"
+                    placeholder="Jump to section, project, or action..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="true"
+                    aria-controls="cmdk-list"
+                    aria-label="Search commands"
+                    data-lang-aria="cmdk-input-aria"
+                >
+                <kbd class="cmdk-esc" aria-hidden="true">ESC</kbd>
+            </div>
+            <div id="cmdk-list" class="cmdk-list" role="listbox" data-lenis-prevent></div>
+            <div class="cmdk-footer" aria-hidden="true">
+                <span data-lang="cmdk-hint-nav">↑↓ Navigate</span>
+                <span data-lang="cmdk-hint-select">↵ Select</span>
+                <span data-lang="cmdk-hint-close">Esc Close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimalist Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        <svg class="toast-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-message">Email copied to clipboard</span>
     </div>
 
     <!-- Lenis Smooth Scroll -->
